@@ -1,26 +1,26 @@
 class Lotar < Formula
   desc "Local-first task and project management CLI"
   homepage "https://github.com/localtaskrepo/lotar"
-  version "0.16.15"
+  version "0.16.16"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.15/lotar-v0.16.15-macos-arm64.tar.gz"
-      sha256 "e3a6ff094a48d3cc1c7f37cc958a90a890099f933a30399c8077111f169866e4"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.16/lotar-v0.16.16-macos-arm64.tar.gz"
+      sha256 "e25490c45bc94eaf69fe34c26383abf2f4c35fc4e4a947ff5c628255b1dac304"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.15/lotar-v0.16.15-macos-x64.tar.gz"
-      sha256 "e20a576340a6c7068e56dc21c707e3f6fdb8da88e1826517d372935a7b39ea14"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.16/lotar-v0.16.16-macos-x64.tar.gz"
+      sha256 "54e3cb86ab9c1d453c24024d848dfe5e51415e0cdae19fe4a56e086fb0d1697c"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.15/lotar-v0.16.15-linux-musl-arm64.tar.gz"
-      sha256 "1be83de2f83a11c7c541a9d94db9e641136e7acd7456afa819f635c88578310b"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.16/lotar-v0.16.16-linux-musl-arm64.tar.gz"
+      sha256 "ac36c51df346dd606c465c95338b3eec6a04ffe74ccb4597eaa5f68e3629c9df"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.15/lotar-v0.16.15-linux-musl-x64.tar.gz"
-      sha256 "4b17308eeb02c5a255a252a83670109cf458e22c41f6baa4ad25bce6c68931fe"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.16.16/lotar-v0.16.16-linux-musl-x64.tar.gz"
+      sha256 "18ff7ebfe77c95658ea5a199fccbe128a0220d00e6e7d162323a2d5af1b8f50a"
     end
   end
 
