@@ -1,26 +1,26 @@
 class LotarNext < Formula
   desc "Local-first task and project management CLI"
   homepage "https://github.com/localtaskrepo/lotar"
-  version "0.17.0-next.2"
+  version "0.17.0-next.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.2/lotar-v0.17.0-next.2-macos-arm64.tar.gz"
-      sha256 "22add2aefb8d6acc126ed3135b01d77a82e07690ca6271da677d490a2cdf9438"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.3/lotar-v0.17.0-next.3-macos-arm64.tar.gz"
+      sha256 "8ffe917173394905484c3ddd42278a6791967bf13389a2cdb202d5769e512792"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.2/lotar-v0.17.0-next.2-macos-x64.tar.gz"
-      sha256 "063d20839b2a227ce74f3cf2bcd833a56e9765889b20d3c0639d25a863d17949"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.3/lotar-v0.17.0-next.3-macos-x64.tar.gz"
+      sha256 "4c1ab3531c0647c56df8c81fbb8fea3dd6cecd0a1eda8f2f71df9aa228f4dfa3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.2/lotar-v0.17.0-next.2-linux-musl-arm64.tar.gz"
-      sha256 "415c511c8a8ecbb4be48a38e28318539dd46a94dd09b1b355d7e8a9e7e7491fb"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.3/lotar-v0.17.0-next.3-linux-musl-arm64.tar.gz"
+      sha256 "bbc544e53ec06fd12fb18cb4db7db038d8aa729a44df7068fab3dcdcde59e875"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.2/lotar-v0.17.0-next.2-linux-musl-x64.tar.gz"
-      sha256 "17b007ff9e7b3dfe02def65862b5790221570d97f90efa8655db57b591932e39"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.17.0-next.3/lotar-v0.17.0-next.3-linux-musl-x64.tar.gz"
+      sha256 "07d475f7f6d76103c8583687f0791f6c752e035f6dcddc4520d2cda4818a3a10"
     end
   end
 
