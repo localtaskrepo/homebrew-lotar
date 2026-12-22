@@ -1,0 +1,69 @@
+# Moves Formula/harnessmux.rb to harnessmux's newest stable release with this workflow's own token, then installs it on
+# every system. The other packages here are updated by their own release workflows.
+name: harnessmux
+
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: harnessmux
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      version: ${{ steps.update.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # GitHub stops the schedule of a public repository after 60 days without a commit; enabling it again restarts
+      # that count.
+      - run: gh workflow enable harnessmux.yml --repo "$GITHUB_REPOSITORY"
+      # The last step pushes with this token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          ref: main
+      - id: update
+        run: |
+          .github/scripts/update-harnessmux.sh
+          version=$(sed -n '/\/download\/v/{s/.*\/download\/v\([0-9.]*\)\/.*/\1/p;q;}' Formula/harnessmux.rb)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update harnessmux formula to v$version" Formula/harnessmux.rb
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.update.outputs.version }}
+    steps:
+      - name: Install Homebrew where the runner has none
+        if: runner.os == 'Linux'
+        run: |
+          [ -x /home/linuxbrew/.linuxbrew/bin/brew ] ||
+            NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - run: |
+          brew update
+          brew tap localtaskrepo/lotar
+          brew trust localtaskrepo/lotar
+          brew install localtaskrepo/lotar/harnessmux
+          brew test localtaskrepo/lotar/harnessmux
+          [ "$("$(brew --prefix)/bin/harnessmux" --version)" = "harnessmux $VERSION" ]
