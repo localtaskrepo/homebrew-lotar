@@ -1,26 +1,26 @@
 class LotarNext < Formula
   desc "Local-first task and project management CLI"
   homepage "https://github.com/localtaskrepo/lotar"
-  version "0.18.0-next.27"
+  version "0.18.0-next.28"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.27/lotar-v0.18.0-next.27-macos-arm64.tar.gz"
-      sha256 "ff5ce261f691faa38d411402b0578e9957322cda2d79e6b2e566fcb197c264dd"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.28/lotar-v0.18.0-next.28-macos-arm64.tar.gz"
+      sha256 "8b6162d569b40a1a176c5e92cd6619409f5d375396cc97267f7ff8c0043c73bc"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.27/lotar-v0.18.0-next.27-macos-x64.tar.gz"
-      sha256 "756dcb993173bbb628a449fbc4e40d497eb8742a36b135bbf375f7a4c23ab4b9"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.28/lotar-v0.18.0-next.28-macos-x64.tar.gz"
+      sha256 "f946b8cd450facfdcdca25d6754a6798d0cb006d48e8450e05ea95290fe51a9e"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.27/lotar-v0.18.0-next.27-linux-musl-arm64.tar.gz"
-      sha256 "0006d927f2b81e4f8ee542950ee52276ea30ea57b56fd7a32fc729ad6e2a5881"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.28/lotar-v0.18.0-next.28-linux-musl-arm64.tar.gz"
+      sha256 "2ef53a628f6bb04b68bade8ed6c5547326e7b32d783b23bf2549ed653adf5183"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.27/lotar-v0.18.0-next.27-linux-musl-x64.tar.gz"
-      sha256 "5600bda990bffd8560952bc681d08064ae547f4b70ecdcc9e7acdd6f32c80f65"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.28/lotar-v0.18.0-next.28-linux-musl-x64.tar.gz"
+      sha256 "e0b7413115203899bd143c082c398a284e03a357356a6e216accaa17982dcd2a"
     end
   end
 
