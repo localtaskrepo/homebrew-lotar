@@ -29,11 +29,11 @@ Upgrade with `brew upgrade lotar`, `brew upgrade autospec` or `brew upgrade harn
 
 ## Updating the Formulae
 
-The lotar and autospec formulae are updated automatically: each project's release workflow rewrites its file in `Formula/`
-with the new version, URLs, and checksums and pushes the commit to `main`. Change a formula in the
-release workflow of its project (for lotar, `.github/workflows/release.yml`), not here, or the next
-release overwrites the edit.
+The lotar formulae are updated automatically: lotar's release workflow rewrites its files in `Formula/` with the new
+version, URLs, and checksums and pushes the commit to `main`. Change them in lotar's `.github/workflows/release.yml`,
+not here, or the next release overwrites the edit.
 
-`Formula/harnessmux.rb` is updated from here: `.github/workflows/harnessmux.yml` looks for a new stable release
-every 6 hours, checks the archives against its `SHA256SUMS`, pushes the new version and checksums, and installs it
-on macOS and Linux. Start it by hand with `gh workflow run harnessmux.yml`. Other edits to that formula stay.
+`Formula/autospec.rb` and `Formula/harnessmux.rb` are updated from here: `.github/workflows/autospec.yml` and
+`.github/workflows/harnessmux.yml` look for a new stable release every 6 hours, check the archives against the
+release's checksums, push the new version and checksums, and install it on the systems it supports. Start one by hand
+with `gh workflow run autospec.yml` or `gh workflow run harnessmux.yml`. Other edits to those formulae stay.

@@ -1,0 +1,63 @@
+# Moves Formula/autospec.rb to autospec's newest stable release with this workflow's own token, then installs it on
+# macOS, the only system it supports.
+name: autospec
+
+on:
+  schedule:
+    - cron: '53 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: autospec
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      version: ${{ steps.update.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # GitHub stops the schedule of a public repository after 60 days without a commit; enabling it again restarts
+      # that count.
+      - run: gh workflow enable autospec.yml --repo "$GITHUB_REPOSITORY"
+      # The last step pushes with this token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          ref: main
+      - id: update
+        run: |
+          .github/scripts/update-autospec.sh
+          version=$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Formula/autospec.rb)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update autospec formula to v$version" Formula/autospec.rb
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.update.outputs.version }}
+    steps:
+      - run: |
+          brew update
+          brew tap localtaskrepo/lotar
+          brew trust localtaskrepo/lotar
+          brew install localtaskrepo/lotar/autospec
+          brew test localtaskrepo/lotar/autospec
+          [ "$("$(brew --prefix)/bin/autospec" --version)" = "autospec $VERSION" ]
