@@ -1,26 +1,26 @@
 class LotarNext < Formula
   desc "Local-first task and project management CLI"
   homepage "https://github.com/localtaskrepo/lotar"
-  version "0.18.0-next.110"
+  version "0.18.0-next.111"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.110/lotar-v0.18.0-next.110-macos-arm64.tar.gz"
-      sha256 "a44e8656218b7dc7fd8311a2f3bc6b605e5bdcff06a0dacb6f9a055eb817d4fe"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.111/lotar-v0.18.0-next.111-macos-arm64.tar.gz"
+      sha256 "0de51d364ec08d90967c34873bb7c1be5e19ead818872bf37bdcf949c683ed48"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.110/lotar-v0.18.0-next.110-macos-x64.tar.gz"
-      sha256 "8fba5fac8d489053f7fd4bb1234cb10ebd1a9b7d0c886ca47be6a2ee8e8f6416"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.111/lotar-v0.18.0-next.111-macos-x64.tar.gz"
+      sha256 "86cc0930d740f1fec1607e38a0a7092e6f0657bc2bc3caad74053f3c23eba866"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.110/lotar-v0.18.0-next.110-linux-musl-arm64.tar.gz"
-      sha256 "11636a59cdcdde0226c862ed41a352912376de98c55c70269e07631edcb2ac6e"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.111/lotar-v0.18.0-next.111-linux-musl-arm64.tar.gz"
+      sha256 "a508c65184e4b2262c2812088f6289a8898b574ad77955f99b38c63b51ec3eb0"
     else
-      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.110/lotar-v0.18.0-next.110-linux-musl-x64.tar.gz"
-      sha256 "c6d8347048f61c7f6183a6914d1f10cad7b42fa88c9d3cfa15f727861a828808"
+      url "https://github.com/localtaskrepo/lotar/releases/download/v0.18.0-next.111/lotar-v0.18.0-next.111-linux-musl-x64.tar.gz"
+      sha256 "32a0243c90d108145f49772b9a071c727620ed9de266432b4a788cd124feed5d"
     end
   end
 
