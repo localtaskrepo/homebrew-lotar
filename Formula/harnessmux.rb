@@ -5,23 +5,23 @@ class Harnessmux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.6.3/harnessmux-v0.6.3-aarch64-apple-darwin.tar.gz"
-      sha256 "953b61ea55f7d4685449333f5c2f96f44ebb9e8b3974762a221925a094ae135b"
+      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "80edf91c6f4cbaa79a85bdaba0d7822fe7e81584acce94ddc3d60d82398bd0ba"
     end
     on_intel do
-      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.6.3/harnessmux-v0.6.3-x86_64-apple-darwin.tar.gz"
-      sha256 "c17922852765b59d847292d93b9e4601f73fcee813dc8534168d09c10da6126f"
+      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-x86_64-apple-darwin.tar.gz"
+      sha256 "38a377999ea3794b909e3476cd5b765495d39967fc0b1322a59ef8ed6e7e25e5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.6.3/harnessmux-v0.6.3-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "63aa94a2c66344f796450fbffc362bf88d3e233538c2132e1f9e7c3d4c086760"
+      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "6d19469bb53313d7d90f19d1c2be8ea4b464698fffc0d5fd44897ca18f16c5f4"
     end
     on_intel do
-      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.6.3/harnessmux-v0.6.3-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "fe7f1bb336bbd8f63e8477a22dc3f99655f4da8ae3f4fd02013bba773bd08575"
+      url "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "32711c6842fd121b4caed6bf3c34737bba6727525a3708644692736a21d1cf5c"
     end
   end
 
